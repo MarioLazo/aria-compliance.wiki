@@ -6,6 +6,29 @@ practitioner actually does in a week: **investigate**, **evidence**, **report**,
 
 Every example below is a real query against the bundled synthetic corpus.
 
+### What happens to your question
+
+```mermaid
+flowchart LR
+  Q["Your<br/>question"] --> A{"Screened<br/>on the way in"}
+  A -->|"looks like misuse"| R["Refused<br/><i>nothing is sent</i>"]
+  A -->|"cleared<br/>(personal data removed)"| RET["Relevant passages<br/>found in your documents"]
+  RET --> INF["An answer is drafted"]
+  INF --> AS{"Every source it<br/>names is checked"}
+  AS -->|"checks out"| OK["Answer shown<br/><b>✓ verified</b>"]
+  AS -->|"does not"| RETRY["Answered again,<br/>stronger model,<br/>told what was wrong"]
+  RETRY --> AS2{"Checked again"}
+  AS2 -->|"checks out"| OK
+  AS2 -->|"still does not"| WARN["Answer shown<br/><b>⚠ with a warning<br/>saying what failed</b>"]
+
+  style OK fill:#E8F3EC,stroke:#2E7D4F
+  style WARN fill:#FDF3E7,stroke:#C87F0A
+  style R fill:#FBEAE8,stroke:#C0392B
+```
+
+**Nothing is hidden from you, and nothing is silently trusted.** The same path
+runs for all four modes.
+
 ---
 
 ## 💬 Chat — investigate

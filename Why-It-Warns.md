@@ -68,6 +68,14 @@ that looks safer.
 
 ---
 
+## Checked afterwards, or checked before you see it
+
+![Two timelines. Sampling a few answers produces a report next month while the bad answer went unchecked. Checking every answer catches the same bad answer before anyone reads it](images/sampling-vs-every.svg)
+
+Sampling audits the past. Checking in the moment changes what happens next.
+
+---
+
 ## What makes the warning useful rather than noise
 
 - **It names specifics.** Not "verification failed" but *"it cited ghost.md,
