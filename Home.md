@@ -70,7 +70,7 @@ hallucinate.
 | Wondering what is coming | [Roadmap](Roadmap) |
 | An engineer evaluating the design | [`DESIGN.md`](https://github.com/MarioLazo/aria-compliance/blob/main/DESIGN.md) in the repo |
 | Running it | [Getting Started](Getting-Started) |
-| Shipping it | [Release Checklist](Release-Checklist) |
+| Shipping it | [Release Checklist](Release-Checklist) · [Prototype Scope](Prototype-Scope) |
 
 ---
 

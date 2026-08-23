@@ -17,6 +17,7 @@
 **Where it is going**
 - [Roadmap](Roadmap)
 - [Checklists](Release-Checklist)
+- [Prototype Scope](Prototype-Scope) 🔴 **v1 vs later**
 
 ---
 **In the repo**
