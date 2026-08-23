@@ -1,90 +1,111 @@
-# ARIA — Automated Regulatory Intelligence Agent
+# ARIA
 
-**Admission · Retrieval · Inference · Assurance**
-
-> Ask questions of your compliance corpus and get answers you can hand to an
-> auditor — because **no answer reaches you until a deterministic check has
-> verified that every source it cites was actually retrieved.**
+**An AI assistant for compliance teams that checks its own answers before showing them to you.**
 
 ---
 
-## The problem this solves
+## The problem in one paragraph
 
-You are three weeks from a SOC 2 audit, or a regulatory exam, or a board
-meeting. Somewhere across forty interview transcripts, six policy documents,
-and a gap assessment memo is the answer to *"what did we say about vendor AI
-risk?"* — and you know it is in there, because you were in the room.
+AI assistants sound confident whether or not they are right. Ask one a question
+about your policies and it will give you a fluent answer with a source
+attached. Sometimes the source says what the answer claims. Sometimes it says
+something else. Sometimes the source does not exist at all. **You cannot tell
+which from reading the answer** — all three look identical.
 
-Finding it means opening files until you recognise something. Being **sure**
-means reading around it to check nothing contradicts it. And in a regulated
-context, being wrong is not a bad search result — it is a compliance incident
-with your name on it.
+For most uses that is an annoyance. For a compliance team it is a professional
+risk: an auditor follows the citation, finds it does not support the claim, and
+the conversation stops being about your controls and starts being about whether
+your evidence can be trusted.
 
-## Why not just ask ChatGPT?
+## What we built
 
-Because an ungrounded answer is worse than no answer here, and a *plausible*
-citation is worse still.
+ARIA answers questions about your own documents — policies, interview notes,
+governance records — and **verifies every answer before you see it.**
 
-General-purpose assistants will happily produce a confident paragraph citing
-`vendor_risk_policy.md`. Sometimes that file exists and says that. Sometimes
-the file exists and says something else. Sometimes the file does not exist.
-**You cannot tell which from reading the answer** — the three cases look
-identical.
+The verification is ordinary software: it checks that each source the answer
+names was genuinely used to produce it. If something does not add up, ARIA
+tries again automatically, and if it still does not add up, it shows you the
+answer **with a plain warning saying exactly what failed.**
 
-ARIA is built around closing exactly that gap.
+You always get an answer. You always know whether it checked out.
 
----
+## Why this matters commercially
 
-## The core promise
+Industry surveys put the share of enterprise AI pilots that never reach
+production at around **88%**. The most-cited blocker is not model quality — it
+is **evaluation: 64% of leaders say they cannot demonstrate the system works
+well enough to deploy it.**
 
-Every answer carries citations, and **every citation is checked before you see
-it.**
+That is the gap ARIA is built to close, and the reason the interesting part of
+this project is not the AI. It is the checking.
 
-| What you see | What it means |
-|---|---|
-| ✅ **Citations verified** | Every source named in the answer was genuinely retrieved for your question. You can follow each one |
-| ✅ **Verified (regenerated once)** | The first attempt cited something that was not retrieved. ARIA caught it, regenerated at a stronger model, and the second answer checks out |
-| ⚠️ **Unverified** | A check failed twice. The answer is still shown — a check can itself be wrong — but it is a **draft**, and the warning names exactly what did not add up |
+## What makes it different
 
-That last row is the design decision worth understanding: ARIA **warns rather
-than withholds**. See [Why It Warns Instead Of Refusing](Why-It-Warns).
+Most AI systems that check quality do it **afterwards, on a sample, in a
+report**. ARIA checks **every answer, before it reaches the person asking.**
 
-**The checks are ordinary Python — a regex, a set comparison, an integer
-comparison.** Not a second language model asked whether the first one did well.
-A model grading a model shares its blind spots and returns a confident answer
-about whether a confident answer can be trusted. A set comparison cannot
-hallucinate.
+The distinction matters: sampling tells you how often you were misled last
+month. Checking in the moment stops you being misled today.
+
+And the checks are ordinary rules, **not a second AI grading the first.** An AI
+asked to mark another AI's homework shares its blind spots and returns a
+confident opinion about whether a confident answer can be trusted. A rule that
+compares two lists cannot invent an answer.
 
 ---
 
 ## Start here
 
-| If you are… | Read |
+| If you want… | Read |
 |---|---|
-| **A compliance, risk, or audit practitioner** | [Who It Is For](Who-It-Is-For) — the jobs it does, in your words |
-| Wondering what it actually does | [The Four Modes](The-Four-Modes) — real questions, real answers |
-| Deciding whether to trust it | [Why It Warns Instead Of Refusing](Why-It-Warns) and [What It Does Not Do](What-It-Does-Not-Do) |
-| Curious where the design comes from | [Design Principles](Design-Principles) — mapped to *AI Data Privacy and Protection* |
-| **Assessing it against OWASP / NIST / the EU AI Act** | **[Standards Mapping](Standards-Mapping)** — with the gaps |
-| Interested in where the field moved after 2024 | [The Missing Layer](The-Missing-Layer) — a measured gap analysis |
-| **Deciding whether to trust it** | **[Status & Findings](Status)** — including the gotchas |
-| Wondering what is coming | [Roadmap](Roadmap) |
-| An engineer evaluating the design | [`DESIGN.md`](https://github.com/MarioLazo/aria-compliance/blob/main/DESIGN.md) in the repo |
-| Running it | [Getting Started](Getting-Started) |
-| Shipping it | [Release Checklist](Release-Checklist) · [Prototype Scope](Prototype-Scope) |
+| **The thinking behind it** | **[First Principles](First-Principles)** — six beliefs, in plain terms |
+| **What we learned building it** | **[What We Learned](What-We-Learned)** — including the things we got wrong |
+| **Where it goes next** | **[Vision](Vision)** — from answering questions to assessing compliance |
+| Who it is for, day to day | [Who It Is For](Who-It-Is-For) |
+| What it actually does | [The Four Modes](The-Four-Modes) |
+| What it deliberately does **not** do | [What It Does Not Do](What-It-Does-Not-Do) |
+| Current state, honestly | [Status & Findings](Status) |
 
 ---
 
-## Status, plainly
+## Where it stands today
 
-**Working, and honest about the gaps.** The verification stage is complete —
-three checks, all running on every request. The input-screening stage is not
-built: ARIA does not yet screen what you send *in* for injection attempts or
-personal data.
+**Working, tested, and honest about its limits.**
 
-That is stated here rather than buried, because a tool whose entire argument is
-"we check things" has no business overstating what it checks. The full node-level
-status is on the [Roadmap](Roadmap).
+| | |
+|---|---|
+| Every answer checked before display | ✅ |
+| Questions screened for personal data and misuse | ✅ |
+| Documents checked before they enter the system | ✅ |
+| Records deletable and time-limited | ✅ |
+| **The checks themselves independently tested** | ✅ — see below |
+| Automated test suite | 232 tests, runs in about two seconds |
 
-Everything in the bundled demo corpus is **synthetic**. Northfield Mutual does
-not exist.
+**The check on the checks.** A reasonable question about any verification
+system is *"how do you know the checking works?"* We answered it by deliberately
+corrupting the data and measuring whether the checks noticed. They caught
+**100%** of corrupted cases. A deliberately blind check, run alongside as a
+control, caught **0%** — which is what makes the first number mean anything.
+
+Very little in this category can show that number at all.
+
+---
+
+## Technical detail
+
+For engineers and architects assessing the build:
+
+| Document | Contents |
+|---|---|
+| [Design Principles](Design-Principles) | How the design traces to *AI Data Privacy and Protection* (Ryan & Lazo, 2024) |
+| [Standards Mapping](Standards-Mapping) | Scored against OWASP LLM Top 10, NIST AI RMF, and the EU AI Act — with the gaps |
+| [The Missing Layer](The-Missing-Layer) | A measured analysis of where the field moved after 2024 |
+| [Status & Findings](Status) | Test results, measurements, and the gotchas |
+| [Prototype Scope](Prototype-Scope) | What ships now, what ships later, and why |
+| [Roadmap](Roadmap) · [Checklists](Release-Checklist) | Planned work and the release gate |
+| [Getting Started](Getting-Started) | Run it yourself |
+| [`DESIGN.md`](https://github.com/MarioLazo/aria-compliance/blob/main/DESIGN.md) | The architecture, in the repository |
+
+---
+
+<sub>All bundled demonstration data is synthetic. Northfield Mutual does not exist.</sub>
