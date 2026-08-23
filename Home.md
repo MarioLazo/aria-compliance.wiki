@@ -67,8 +67,8 @@ hallucinate.
 | Curious where the design comes from | [Design Principles](Design-Principles) — mapped to *AI Data Privacy and Protection* |
 | **Assessing it against OWASP / NIST / the EU AI Act** | **[Standards Mapping](Standards-Mapping)** — with the gaps |
 | Interested in where the field moved after 2024 | [The Missing Layer](The-Missing-Layer) — a measured gap analysis |
+| **Deciding whether to trust it** | **[Status & Findings](Status)** — including the gotchas |
 | Wondering what is coming | [Roadmap](Roadmap) |
-| **Reviewing the build plan** | **[Execution Phases](Execution-Phases)** — with the autonomy line |
 | An engineer evaluating the design | [`DESIGN.md`](https://github.com/MarioLazo/aria-compliance/blob/main/DESIGN.md) in the repo |
 | Running it | [Getting Started](Getting-Started) |
 | Shipping it | [Release Checklist](Release-Checklist) · [Prototype Scope](Prototype-Scope) |

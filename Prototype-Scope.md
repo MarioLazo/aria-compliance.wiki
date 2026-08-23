@@ -68,8 +68,12 @@ answer, with a corrective retry and a user-facing verdict, rather than as
 offline eval sampled at production traffic.
 
 **Rubric 3 is the honest frontier.** The default industry answer is an LLM
-judge — and only **3 of 92 vendors document validating their own judge**, with
-the literature finding *"no judge that we evaluated is uniformly reliable."*
+judge — and in a survey of 92 evaluation vendors, **3 documented any validation
+of their own judge.** The published literature agrees: *"no judge that we
+evaluated is uniformly reliable."*
+
+*(The vendor survey is unpublished research and cannot be linked here. The
+figure is stated as an unverifiable claim rather than dressed as a citation.)*
 
 **The design direction for v2:** a small, local **NLI / entailment model** rather
 than an LLM judge. Cheap, inspectable, runs offline, and — critically —

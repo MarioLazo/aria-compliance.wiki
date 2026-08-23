@@ -66,10 +66,10 @@ chunks, and indexes with no provenance check and no content inspection.
 user. The indirect attacker only has to be **someone whose document you file**.
 In accounts payable, that includes every supplier.
 
-> This is the same structural argument as [the NetSuite invoice-as-injection-vector
-> thesis](https://github.com/MarioLazo/mario-ai-lab/wiki/NetSuite-Privacy-And-Protection):
-> an agent's effective permissions are its own, plus those of anyone who can
-> write into a field it reads.
+> The general form of the argument: **an agent's effective permissions are its
+> own, plus those of anyone who can write into a field it reads.** In accounts
+> payable that includes every supplier; in vendor management, every
+> counterparty who returns a questionnaire.
 
 **Mitigations that fit ARIA's design:**
 1. **Provenance at ingest** — record where each document came from and who

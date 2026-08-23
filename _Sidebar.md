@@ -14,11 +14,13 @@
 **Use it**
 - [Getting Started](Getting-Started)
 
+**Where it stands**
+- [Status & Findings](Status) 📌 **start here**
+
 **Where it is going**
 - [Roadmap](Roadmap)
 - [Checklists](Release-Checklist)
 - [Prototype Scope](Prototype-Scope) — v1 vs later
-- [Execution Phases](Execution-Phases) 🧭 **the plan**
 
 ---
 **In the repo**
