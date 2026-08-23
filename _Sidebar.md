@@ -1,0 +1,24 @@
+### [🏠 Home](Home)
+
+**Understand it**
+- [Who It Is For](Who-It-Is-For)
+- [The Four Modes](The-Four-Modes)
+- [Why It Warns](Why-It-Warns)
+- [What It Does Not Do](What-It-Does-Not-Do)
+
+**Use it**
+- [Getting Started](Getting-Started)
+
+**Where it is going**
+- [Roadmap](Roadmap)
+- [Checklists](Release-Checklist)
+
+---
+**In the repo**
+- [DESIGN.md](https://github.com/MarioLazo/aria-compliance/blob/main/DESIGN.md) — the philosophy
+- [app/chains.py](https://github.com/MarioLazo/aria-compliance/blob/main/app/chains.py) — the map
+- [LESSONS_LEARNED.md](https://github.com/MarioLazo/aria-compliance/blob/main/LESSONS_LEARNED.md) — 10 real bugs
+
+---
+<sub>All bundled data is synthetic.
+Northfield Mutual does not exist.</sub>

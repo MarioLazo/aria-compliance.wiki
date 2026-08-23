@@ -1,0 +1,65 @@
+# Why It Warns Instead Of Refusing
+
+The obvious design is: if verification fails, do not show the answer. ARIA does
+the opposite — it shows the answer with a prominent warning.
+
+That choice comes from this project's own history, not from a preference.
+
+---
+
+## What happened
+
+An early version of the citation checker reported that one model provider was
+**hallucinating citations in 40% of answers**.
+
+The answers were correct. **The checker was wrong.**
+
+The two providers format multi-source citations differently. One writes
+`[a.md][b.md]` — separate brackets per file. The other writes `[a.md, b.md]` —
+comma-joined in one. The checker's pattern only understood the first style, so
+every correctly-cited answer from the second provider was read as a fabrication.
+
+It was invisible until someone sat and read the output.
+
+---
+
+## What that means for the design
+
+A validator that is itself wrong is not a hypothetical risk here. It has
+happened, in this codebase, and it looked exactly like a real finding.
+
+So consider what each design does when the checker is wrong:
+
+| Design | When the checker is right | When the checker is **wrong** |
+|---|---|---|
+| **Refuse** | Correct — you are protected | Your work is destroyed silently. You asked a real question and got nothing, for a reason that was not true |
+| **Warn** | Correct — you are told exactly what is suspect and can verify it in seconds | You are briefly inconvenienced by a false alarm you can immediately dismiss |
+
+**The asymmetry is the whole argument.** A false alarm costs you thirty seconds.
+A false refusal costs you the answer, and you never learn it was available.
+
+---
+
+## What makes the warning useful rather than noise
+
+- **It names specifics.** Not "verification failed" but *"it cited ghost.md,
+  which was not among the sources retrieved for this question."*
+- **It renders above the answer**, not below. A caveat underneath a six-section
+  briefing is a caveat nobody reaches.
+- **It only appears after a retry.** ARIA regenerates once, with a correction,
+  before it warns — so the warning means "this failed twice", not "this failed".
+- **A verified answer says so too.** You get a positive confirmation, which is
+  what makes the absence of one meaningful.
+
+---
+
+## The honest counter-argument
+
+For a sufficiently high-stakes workflow, refusing is defensible. If an answer
+could go straight into a regulatory filing with no human in between, a hard stop
+is the safer default.
+
+ARIA assumes there is a human in between — every mode produces a **draft for
+review**, which is stated in [What It Does Not Do](What-It-Does-Not-Do). If that
+assumption does not hold for your workflow, this is the design decision to
+revisit first.
