@@ -88,7 +88,7 @@ Real findings, recorded rather than left to surprise someone:
 | Item | Detail |
 |---|---|
 | **Gemini SDK is deprecated** | `google-generativeai` has reached end of support — no further updates or fixes. Migration to `google-genai` is required maintenance, not an enhancement |
-| **Claude fallback key is invalid** | Verified 2026-08-23: the configured Anthropic key returns 401. Gemini is primary so nothing is broken, but **the fallback path is currently untested in practice** — a Gemini outage would not degrade gracefully today |
+| **Claude fallback key is invalid** | Verified 2026-08-23: the configured Anthropic key returns 401. Gemini is primary and a full four-mode run succeeded on it, but **the fallback path is untested in practice** — a Gemini outage would not degrade gracefully today |
 | **Pinned `pandas` is one major version behind** | The dashboard is now 3.x-compatible; the pin is not. Bumping is safe and overdue |
 
 ---

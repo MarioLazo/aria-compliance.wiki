@@ -67,11 +67,27 @@ Current status: **repository is private.** Items below are the gate.
 - [x] CI green on Python 3.11 and 3.13
 - [x] Schema applies cleanly; the write path round-trips through real Postgres
 - [x] Both Streamlit pages render through Streamlit's own script runner
-- [ ] 🔴 **End-to-end run with a real key and a real answer** — all four modes
-      clicked through in a browser, the assurance banner observed firing on a
-      real fabricated citation
+- [x] ✅ **End-to-end run with a real key** (2026-08-23) — all four modes run
+      against live Gemini over the ingested corpus. All four verified, zero
+      escalations, all four persisted to Postgres, dashboard renders the real
+      rows. **The Gemini comma-joined citation format appeared in a real answer
+      and passed** — the bug that started this whole design, confirmed fixed in
+      production conditions rather than only in a unit test
+- [ ] Assurance banner observed firing on a **real** fabricated citation. Not
+      yet seen live — the model has not produced one. Covered by tests, and by
+      the deliberate negative check below, but not observed in the wild
 - [ ] Screenshots refreshed to show the assurance banner (current ones predate
       it)
+
+### Verified negatives — the checks are not vacuously passing
+
+A check that silently skips looks identical to a check that passes. Both were
+confirmed to actually fire:
+
+- [x] `DeadlineCoverage` loads the real 7-item file, identifies the 2 flagged
+      items, and **rejects** a briefing that omits them
+- [x] `CitationIntegrity` rejects a fabricated citation and accepts both
+      providers' formats
 
 ### Presentation
 
