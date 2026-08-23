@@ -154,10 +154,30 @@ the entire suite runs with no key.
 
 ## What is not done
 
-- **The assurance banner has never been observed firing on a *real* fabricated
-  citation.** The model has not produced one. Tests cover it and the
-  meta-evaluation exercises the check directly, but it has not been seen in the
-  wild. Stated rather than quietly ticked.
+- **The assurance banner has not been observed firing on a *real* fabricated
+  citation.** Worth stating precisely, because "never seen it" and "it does not
+  happen" are different claims and only one of them is ours.
+
+  Published measurements put grounded-RAG faithfulness failures at roughly
+  **4–9%** on the RAGTruth benchmark for frontier models — *higher* than for
+  plain summarisation, because RAG has to reconcile retrieved context against
+  what the model already believes. Ungrounded citation fabrication is far
+  worse: measured at **55% for GPT-3.5 and 18% for GPT-4** on scholarly
+  references, and as high as **89%** for DOIs in the humanities. Retrieval
+  grounding cuts hallucination by an estimated **75–90%** — it does not
+  eliminate it.
+
+  So a fabricated citation here is expected to be **uncommon but not rare**.
+  Our live runs total roughly a dozen queries against a small, clean, purpose-
+  built corpus. **At a 4–9% rate, a dozen queries is far too few to expect
+  one** — the absence is what the sample size predicts, not evidence the
+  problem does not exist.
+
+  What is verified instead: the check catches **100%** of deliberately
+  corrupted cases, and a mutation that disables it is caught by the test suite.
+  The path is exercised; the wild has not yet supplied a specimen.
+
+  *Sources: [RAGTruth/benchmark reporting](https://presenc.ai/research/ai-hallucination-rate-benchmarks-2026) · [reference-hallucination study](https://arxiv.org/html/2604.03173v1)*
 - **No grounding floor** — weak retrieval still reaches the model.
 - **No consumption limits** — no rate limit, cost ceiling, or max input length.
 - **No per-user retrieval access control** — correct for one team, wrong for

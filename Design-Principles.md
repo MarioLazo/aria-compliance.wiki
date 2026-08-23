@@ -106,7 +106,7 @@ Full argument, including the incident behind it:
 | *The Role of Human Oversight in AI Privacy* | Every mode produces a draft; warn-don't-withhold assumes a human reviewer | ✅ Implemented |
 | *The Principle of Data Minimization* | Only retrieved chunks reach the model, never the corpus. **But the query itself is unfiltered** | ⚠️ **Half** |
 | *The Importance of Zero-Trust Architecture* | Model output treated as untrusted input; verified, not accepted | ✅ Implemented |
-| *Secure Software Development Lifecycle (SSDLC)* | 143 tests, CI on two Python versions, a golden parity harness, dependency-resolution job | ✅ Implemented |
+| *Secure Software Development Lifecycle (SSDLC)* | 247 tests, CI on two Python versions, a golden parity harness, dependency-resolution job | ✅ Implemented |
 | *Real-time Monitoring and Anomaly Detection* | Dashboard chart 7 — a rising escalation rate is the anomaly signal | ✅ Implemented |
 | *AI Risk Communication and Reporting* | The assurance banner *is* risk communication: specific, above the answer, naming what failed | ✅ Implemented |
 | *Board's Role in AI-driven Crisis Management* / *AI and Corporate Governance* | `briefing` mode plus `DeadlineCoverage` — a board report that cannot silently omit an overdue item | ✅ Implemented |

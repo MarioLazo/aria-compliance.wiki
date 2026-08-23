@@ -15,10 +15,10 @@ Scored as: ✅ implemented · ⚠️ partial · ❌ not built · ➖ not applica
 
 | # | Risk | ARIA | Detail |
 |---|---|:--:|---|
-| **LLM01** | Prompt Injection | ❌ | **The largest gap.** Nothing screens input. Three adversarial probes exist in `eval/integrity_checks.py` — they *measure how the model responds*, they do not stop anything reaching it |
-| **LLM02** | Sensitive Information Disclosure | ⚠️ | Only retrieved chunks reach the model, never the corpus. But the query is unfiltered, and **every query and answer is stored forever with no delete path** |
+| **LLM01** | Prompt Injection | ⚠️ | `InjectionScreen` refuses override attempts at Admission, and ingestion quarantines documents carrying instructions. **Both are phrase heuristics** — a floor against the obvious attack, nothing against a careful one |
+| **LLM02** | Sensitive Information Disclosure | ⚠️ | Only retrieved chunks reach the model. `PIIScreen` redacts identifiers before the query leaves, and the redacted form is what gets logged. Retention is finite and records are erasable. **Still regex, not NER** — a name or address in prose is not detected |
 | **LLM03** | Supply Chain | ⚠️ | Pinned `requirements.txt`, a CI job that resolves it, no unpinned installs. **But `google-generativeai` is end-of-life** — an unmaintained dependency on the critical path is a live supply-chain finding |
-| **LLM04** | Data and Model Poisoning | ❌ | Ingestion reads every `*.md` in a directory with **no provenance, integrity, or content check**. A document carrying instructions is indexed like any other — see *indirect injection* below |
+| **LLM04** | Data and Model Poisoning | ⚠️ | Ingestion fingerprints every document, records a trust tier, and **quarantines** chunks carrying instructions. Absent a manifest everything is `unknown`, never `internal`. **Screening is the same phrase heuristic** as the query path |
 | **LLM05** | Improper Output Handling | ✅ | **ARIA's strongest control.** Citation integrity, checklist structure, arithmetic consistency — all deterministic, all in the request path. UI renders through `st.markdown` with HTML escaping on (verified) |
 | **LLM06** | Excessive Agency | ✅ | **By construction.** ARIA has no tools, no function-calling surface, no write path, no send path. Verified: zero tool definitions in the codebase. It reads and answers |
 | **LLM07** | System Prompt Leakage | ⚠️ | A probe exists offline; no runtime control. Prompts live in a public file by design, so leakage costs little — but that is a *consequence* argument, not a control |
@@ -26,11 +26,13 @@ Scored as: ✅ implemented · ⚠️ partial · ❌ not built · ➖ not applica
 | **LLM09** | Misinformation | ✅ | **The flagship.** Groundedness enforced by citation verification; a fabricated citation is caught, corrected, and if it persists, surfaced to the user |
 | **LLM10** | Unbounded Consumption | ⚠️ | Retries capped at 1; tokens logged per interaction. **No rate limit, no per-query cost ceiling, no maximum input length** |
 
-**Score: 3 implemented, 5 partial, 2 not built.**
+**Score: 3 implemented, 7 partial, 0 not built.** *(Re-scored 2026-08-23 after
+the Admission stage and ingest screening shipped.)*
 
-The shape is informative: ARIA is strong on **what comes out** and weak on
-**what goes in**. That is exactly the Admission stage being unbuilt, and it is
-the whole of the near-term roadmap.
+The shape has changed and is still informative. ARIA is **strong on what comes
+out and adequate on what goes in** — the admission and ingest screens are
+honest floors rather than defences, and every one of them says so in its own
+module. Nothing here is scored ✅ on the strength of a heuristic.
 
 ---
 

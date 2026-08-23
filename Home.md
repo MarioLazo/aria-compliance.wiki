@@ -151,15 +151,22 @@ compares two lists cannot invent an answer.
 | Documents checked before they enter the system | ✅ |
 | Records deletable and time-limited | ✅ |
 | **The checks themselves independently tested** | ✅ — see below |
-| Automated test suite | 232 tests, runs in about two seconds |
+| Automated test suite | 247 tests, runs in about two seconds |
 
 **The check on the checks.** A reasonable question about any verification
-system is *"how do you know the checking works?"* We answered it by deliberately
-corrupting the data and measuring whether the checks noticed. They caught
-**100%** of corrupted cases. A deliberately blind check, run alongside as a
-control, caught **0%** — which is what makes the first number mean anything.
+system is *"how do you know the checking works?"* We answered it for the
+citation check by deliberately corrupting the data and measuring whether it
+noticed. It caught **100%** of corrupted cases. A deliberately blind check, run
+alongside as a control, caught **0%** — which is what makes the first number
+mean anything.
 
-Very little in this category can show that number at all.
+**Stated precisely, because the distinction matters:** that harness exercises
+the *citation* check. The other two checks have no equivalent harness yet — and
+an independent review found a real defect in one of them that such a harness
+would have caught. Building the other two is on the roadmap.
+
+Very little in this category publishes that number at all. Publishing it also
+means publishing where it does not reach.
 
 ---
 

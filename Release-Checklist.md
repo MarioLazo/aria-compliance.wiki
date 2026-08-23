@@ -63,7 +63,7 @@ Current status: **repository is private.** Items below are the gate.
 
 ### Actually works
 
-- [x] 143 tests green, no API key, no infrastructure
+- [x] 247 tests green, no API key, no infrastructure
 - [x] CI green on Python 3.11 and 3.13
 - [x] Schema applies cleanly; the write path round-trips through real Postgres
 - [x] Both Streamlit pages render through Streamlit's own script runner

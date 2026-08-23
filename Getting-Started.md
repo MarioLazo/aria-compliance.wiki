@@ -57,7 +57,7 @@ No API key, no database, no model download — every collaborator is faked:
 
 ```bash
 pip install pytest pandas streamlit "psycopg[binary]"
-pytest tests/ -q          # 143 tests, about a second
+pytest tests/ -q          # 247 tests, about two seconds
 ```
 
 ---
