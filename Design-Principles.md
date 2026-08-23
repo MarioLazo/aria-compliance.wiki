@@ -8,37 +8,50 @@ The Complete Guide to Ethical AI, Data Privacy, and Security](https://technicspu
 This page maps the book's principles onto the running system — including,
 deliberately, the places where the code does **not** yet live up to them.
 
-> **Provenance, stated plainly.** The mapping below is built from the book's
-> published table of contents and description, not from a full-text pass. Where
-> a section title is quoted, it is quoted verbatim from the publisher's own
-> listing. Claims about what the book *argues* beyond its section titles are
-> not made here.
+> **Provenance, stated plainly.** Quotations below are verbatim from the
+> manuscript (105,843 words). Section titles come from the publisher's own
+> listing. Where a link is an interpretation rather than something the book
+> says outright, it says so.
 
 ---
 
 ## The three strongest links
 
-### 1 · "The Inherent Nature of AI to Compensate" → the citation check
+### 1 · Data gaps, and what a system does when it hits one → the citation check
 
-The book's threat chapter has a sequence worth reading in order:
+> *"This cautionary tale is just one example of how data gaps can cripple even
+> the most sophisticated AI systems."*
+>
+> — Ch. 2, *Understanding the AI Threat Landscape*
 
-> *"How AI Can Exploit Data Gaps"* → *"Unraveling the Complexity of Data Gaps"*
-> → *"The Inherent Nature of AI to Compensate"* → *"The Perils of Unbridled
-> Faith in AI"*
+The chapter runs a sequence worth reading in order: *"How AI Can Exploit Data
+Gaps"* → *"The Inherent Nature of AI to Compensate"* → *"The Perils of Unbridled
+Faith in AI."*
 
 That is the exact failure ARIA's core mechanism exists to catch. When retrieval
 does not surface what a question needs, a language model does not stop — it
-**compensates**. The most common shape that compensation takes in a cited RAG
-system is a citation that looks right and points at nothing.
+**compensates**. In a cited RAG system, the most common shape that compensation
+takes is a citation that looks right and points at nothing.
 
 `CitationIntegrity` is the operational answer: the gap is not assumed away, it
 is detected, and the compensation is caught before a human acts on it.
 
-### 2 · Zero-Trust Architecture → applied to model output
+*(Interpretation, flagged: the book develops this about data gaps in AI systems
+generally. Applying it to RAG citations specifically is ARIA's reading, not a
+claim the book makes.)*
 
-The book lists *"The Importance of Zero-Trust Architecture"* among the
-foundations of AI-proof security. Zero trust normally describes network and
-identity: never trust a request because of where it came from; verify it.
+### 2 · Zero-Trust → applied to model output
+
+> *"The zero-trust model operates on a simple premise: **Trust nothing, verify
+> everything.** Instead of relying on traditional perimeters like firewalls,
+> zero-trust architectures require verification at every access point,
+> regardless of whether it's inside or outside the organization's network."*
+>
+> — Ch. 4, *Foundations of AI-Proof Security*
+
+**"Trust nothing, verify everything" is the sentence ARIA is built on.** The
+book applies it to network and identity. ARIA applies the identical posture one
+layer in.
 
 ARIA applies the same posture one layer in. **The model's output is an
 untrusted input.** It is not trusted because it came from a capable model, or
@@ -50,7 +63,25 @@ This is why the checks are ordinary Python rather than a second model asked for
 an opinion. A judge model reintroduces exactly the trust you were trying to
 remove.
 
-### 3 · Human Oversight → warn, don't withhold
+### 3 · Transparency → the retrieved-sources panel
+
+> *"Only when an algorithm's workings are transparent can biases, intentional or
+> otherwise, be detected and rectified. **An opaque system remains a black box,
+> with its decisions unquestioned and unchecked.**"*
+>
+> — Ch. 10, *The Ethical Dimensions of AI and Data Management*
+
+ARIA's answer to this is not a claim of transparency, it is a panel. Every
+answer exposes the rewritten query, every retrieved passage, each passage's
+match score, and the verification verdict. **You can see what the model was
+given, so you can judge what it did with it.**
+
+The book also anticipates this becoming a requirement rather than a courtesy:
+*"Future regulations may enforce stricter data provenance requirements, audit
+trails, and consent mechanisms."* ARIA's per-node trace is that audit trail,
+built before anyone required it.
+
+### 4 · Human Oversight → warn, don't withhold
 
 The privacy chapter closes on *"The Role of Human Oversight in AI Privacy."*
 
@@ -91,6 +122,15 @@ Full argument, including the incident behind it:
 Doing this honestly surfaced a gap nothing else had caught.
 
 ### 🔴 Every query and answer is stored forever, with no way to delete it
+
+> *"The 'Right to Erasure', also known as the 'Right to be Forgotten', is a
+> foundational pillar of modern data protection regulations… this principle
+> gives individuals the right to request the deletion or removal of personal
+> data when there's no compelling reason for its continued processing. However,
+> integrating artificial intelligence into digital infrastructures presents new
+> challenges and considerations in upholding this right."*
+>
+> — Ch. 5, *Privacy Considerations in the Age of AI*
 
 `app/monitoring.py` writes the full user query and the full generated answer to
 Postgres on every interaction. It has four functions: two writes and two reads.
@@ -141,9 +181,10 @@ Privacy, and Security](https://technicspub.com/ai-data-privacy-and-protection/)*
 · Justin Ryan & Mario Lazo · Technics Publications, 2024 · foreword by Bill
 Inmon · 400 pages · ISBN 978-1-63462-465-7
 
-Fifteen chapters across the threat landscape, data classification, AI-proof
-security foundations, privacy in the age of AI, the human element, risk
-management, monitoring and response, ethics, regulation, and the board's role.
+Fifteen chapters — roughly 106,000 words — across the threat landscape, data
+classification, AI-proof security foundations, privacy in the age of AI, the
+human element, risk management, monitoring and response, ethics, regulation,
+and the board's role.
 
 Also on [Amazon](https://www.amazon.com/AI-Data-Privacy-Protection-Complete/dp/1634624653)
 (print, Kindle, and Audible).
