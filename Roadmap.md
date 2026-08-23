@@ -81,6 +81,26 @@ the real upgrade and will be named as such.
 
 ---
 
+### 4 · "Delete my query history"
+
+**Today:** every query and every generated answer is written to Postgres and
+**kept forever.** There is no delete, no retention window, no purge — verified
+across the whole codebase.
+
+Unremarkable for a demo. Not acceptable for a tool whose users will quote
+sensitive material into the query box.
+
+**Planned:** a configurable retention window and a delete-by-interaction path.
+
+**Why it is on this list at all:** found by mapping the system against *AI Data
+Privacy and Protection*'s own section on the Right to Erasure — see
+[Design Principles](Design-Principles). It is the cheapest item here and the
+one with the worst optics if someone else finds it first.
+
+*Stage: monitoring · Not built*
+
+---
+
 ## 🧹 Known maintenance
 
 Real findings, recorded rather than left to surprise someone:

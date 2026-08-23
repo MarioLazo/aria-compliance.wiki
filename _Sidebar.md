@@ -5,6 +5,7 @@
 - [The Four Modes](The-Four-Modes)
 - [Why It Warns](Why-It-Warns)
 - [What It Does Not Do](What-It-Does-Not-Do)
+- [Design Principles](Design-Principles) 📘 from the book
 
 **Use it**
 - [Getting Started](Getting-Started)

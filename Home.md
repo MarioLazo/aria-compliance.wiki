@@ -64,6 +64,7 @@ hallucinate.
 | **A compliance, risk, or audit practitioner** | [Who It Is For](Who-It-Is-For) — the jobs it does, in your words |
 | Wondering what it actually does | [The Four Modes](The-Four-Modes) — real questions, real answers |
 | Deciding whether to trust it | [Why It Warns Instead Of Refusing](Why-It-Warns) and [What It Does Not Do](What-It-Does-Not-Do) |
+| Curious where the design comes from | [Design Principles](Design-Principles) — mapped to *AI Data Privacy and Protection* |
 | Wondering what is coming | [Roadmap](Roadmap) |
 | An engineer evaluating the design | [`DESIGN.md`](https://github.com/MarioLazo/aria-compliance/blob/main/DESIGN.md) in the repo |
 | Running it | [Getting Started](Getting-Started) |
