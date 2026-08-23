@@ -126,6 +126,23 @@ comes last.
 | **5. Judgement, measured** | Sufficiency assessment with a stated, tested accuracy | Step 4 + validated entailment |
 | **6. Recommendations** | What to do about a gap — the highest value and the highest risk | Everything above |
 
+```mermaid
+flowchart LR
+  S1["1 · Checklist<br/>becomes an input"] --> S4
+  S2["2 · Reviewable<br/>control library"] --> S4
+  S3["3 · Spreadsheets<br/>and documents"] --> S4
+  S4["4 · Evidence mapping<br/><i>cited, no judgement</i>"] --> S5
+  S5["5 · Judgement,<br/>with a measured<br/>accuracy figure"] --> S6
+  S6["6 · Recommendations"]
+
+  style S4 fill:#E8F3EC,stroke:#2E7D4F
+  style S5 fill:#FDF3E7,stroke:#C87F0A
+  style S6 fill:#FBEAE8,stroke:#C0392B
+```
+
+<sub>Green is achievable with what exists. Amber needs a validated judgement
+step. Red changes what the system legally is.</sub>
+
 **Emails deliberately do not appear until they have to.** They carry the most
 personal data and the largest injection surface of any source on the list, and
 nothing in steps 1–4 needs them.

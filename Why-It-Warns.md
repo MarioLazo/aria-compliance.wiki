@@ -38,6 +38,28 @@ So consider what each design does when the checker is wrong:
 **The asymmetry is the whole argument.** A false alarm costs you thirty seconds.
 A false refusal costs you the answer, and you never learn it was available.
 
+```mermaid
+flowchart TD
+  C{"The checker<br/>says the answer<br/>is suspect"}
+
+  C --> R1["<b>Design A — refuse</b>"]
+  C --> R2["<b>Design B — warn</b>"]
+
+  R1 --> A1["Checker was right:<br/>you are protected ✓"]
+  R1 --> A2["Checker was wrong:<br/><b>your work is gone,</b><br/>and you never learn<br/>the answer existed"]
+
+  R2 --> B1["Checker was right:<br/>you are told what is<br/>suspect and check it ✓"]
+  R2 --> B2["Checker was wrong:<br/>a false alarm you<br/>dismiss in seconds"]
+
+  style A1 fill:#E8F3EC,stroke:#2E7D4F
+  style B1 fill:#E8F3EC,stroke:#2E7D4F
+  style B2 fill:#FDF3E7,stroke:#C87F0A
+  style A2 fill:#FBEAE8,stroke:#C0392B
+```
+
+Only one of those four boxes is genuinely bad — and it belongs to the design
+that looks safer.
+
 ---
 
 ## What makes the warning useful rather than noise

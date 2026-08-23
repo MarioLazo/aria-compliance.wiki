@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 640" width="1040" height="640" role="img"
+     aria-label="Three AI answers that look identical. One cites a source that supports it, one cites a real document that says something else, one cites a document that does not exist.">
+  <defs>
+    <style>
+      .paper  { fill:#F4EFE4; }
+      .card   { fill:#FBF8F1; }
+      .ink    { fill:#23201B; font-family:Georgia,'Times New Roman',serif; }
+      .mono   { font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace; }
+      .pencil { fill:#8A8377; font-family:Georgia,serif; font-style:italic; }
+      .red    { fill:#C0392B; font-family:Georgia,serif; font-style:italic; }
+      .stroke-ink    { stroke:#23201B; fill:none; stroke-width:1.6; stroke-linecap:round; }
+      .stroke-pencil { stroke:#B8B0A0; fill:none; stroke-width:1.2; }
+      .stroke-red    { stroke:#C0392B; fill:none; stroke-width:2; stroke-linecap:round; }
+      .stroke-green  { stroke:#2E7D4F; fill:none; stroke-width:2.4; stroke-linecap:round; }
+    </style>
+  </defs>
+
+  <rect class="paper" width="1040" height="640"/>
+  <path class="stroke-pencil" d="M14 16 Q520 11 1026 17 Q1029 320 1025 624 Q520 629 15 623 Q11 320 14 16"/>
+
+  <text class="ink" x="52" y="66" font-size="30" font-weight="bold">Three answers. One is right.</text>
+  <text class="ink" x="52" y="100" font-size="22">Which one — without opening the documents?</text>
+
+  <!-- ── card 1 ── -->
+  <g>
+    <path class="card" d="M50 140 L370 137 L372 330 L52 333 Z"/>
+    <path class="stroke-ink" d="M50 140 Q210 136 370 137 Q371 234 372 330 Q211 332 52 333 Q51 236 50 140"/>
+    <text class="ink" x="70" y="180" font-size="15">Access is reviewed quarterly</text>
+    <text class="ink" x="70" y="204" font-size="15">by the control owner.</text>
+    <text class="ink mono" x="70" y="248" font-size="13">[policy_access_control.md]</text>
+    <path class="stroke-pencil" d="M70 260 Q160 258 268 261"/>
+    <text class="pencil" x="70" y="296" font-size="13">retrieved · cited · fluent</text>
+  </g>
+
+  <!-- ── card 2 ── -->
+  <g>
+    <path class="card" d="M372 138 L692 141 L690 334 L370 331 Z"/>
+    <path class="stroke-ink" d="M372 138 Q532 141 692 141 Q691 238 690 334 Q530 333 370 331 Q371 234 372 138"/>
+    <text class="ink" x="392" y="180" font-size="15">Access is reviewed quarterly</text>
+    <text class="ink" x="392" y="204" font-size="15">by the control owner.</text>
+    <text class="ink mono" x="392" y="248" font-size="13">[policy_incident_response.md]</text>
+    <path class="stroke-pencil" d="M392 260 Q490 257 600 261"/>
+    <text class="pencil" x="392" y="296" font-size="13">retrieved · cited · fluent</text>
+  </g>
+
+  <!-- ── card 3 ── -->
+  <g>
+    <path class="card" d="M694 140 L1014 138 L1012 331 L692 333 Z"/>
+    <path class="stroke-ink" d="M694 140 Q854 137 1014 138 Q1013 235 1012 331 Q852 333 692 333 Q693 236 694 140"/>
+    <text class="ink" x="714" y="180" font-size="15">Access is reviewed quarterly</text>
+    <text class="ink" x="714" y="204" font-size="15">by the control owner.</text>
+    <text class="ink mono" x="714" y="248" font-size="13">[policy_access_review.md]</text>
+    <path class="stroke-pencil" d="M714 260 Q806 258 918 261"/>
+    <text class="pencil" x="714" y="296" font-size="13">retrieved · cited · fluent</text>
+  </g>
+
+  <text class="pencil" x="52" y="372" font-size="14">— fold here —</text>
+  <path class="stroke-pencil" d="M150 366 Q520 363 1012 368" stroke-dasharray="7 8"/>
+
+  <!-- ── reveals ── -->
+  <g>
+    <path class="stroke-green" d="M74 424 l14 16 l26 -34"/>
+    <text class="ink" x="126" y="428" font-size="16" font-weight="bold">VERIFIED</text>
+    <text class="pencil" x="72" y="456" font-size="13">the cited policy does say this</text>
+  </g>
+  <g>
+    <path class="stroke-red" d="M396 410 l30 30 M426 410 l-30 30"/>
+    <text class="red" x="444" y="428" font-size="16" font-weight="bold">WRONG SOURCE</text>
+    <text class="pencil" x="394" y="456" font-size="13">real document — says something else</text>
+  </g>
+  <g>
+    <path class="stroke-red" d="M718 410 l30 30 M748 410 l-30 30"/>
+    <text class="red" x="766" y="428" font-size="16" font-weight="bold">NO SUCH FILE</text>
+    <text class="pencil" x="716" y="456" font-size="13">never retrieved — invented</text>
+  </g>
+
+  <!-- ── the point, in red pen ── -->
+  <path class="stroke-red" d="M52 500 Q520 496 1012 502"/>
+  <text class="red" x="52" y="534" font-size="19">You cannot tell them apart by reading them. Neither can your auditor.</text>
+  <text class="ink" x="52" y="574" font-size="19">So something has to check — every answer, before anyone sees it.</text>
+  <path class="stroke-red" d="M52 588 Q300 585 604 590"/>
+  <text class="pencil" x="52" y="614" font-size="13">ARIA checks with ordinary rules, not with a second AI.</text>
+</svg>
