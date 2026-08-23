@@ -7,6 +7,10 @@
 - [What It Does Not Do](What-It-Does-Not-Do)
 - [Design Principles](Design-Principles) 📘 from the book
 
+**Standards & research**
+- [The Missing Layer](The-Missing-Layer) 🔬 measured gap analysis
+- [Standards Mapping](Standards-Mapping) 🛡 OWASP · NIST · EU AI Act
+
 **Use it**
 - [Getting Started](Getting-Started)
 

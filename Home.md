@@ -65,6 +65,8 @@ hallucinate.
 | Wondering what it actually does | [The Four Modes](The-Four-Modes) — real questions, real answers |
 | Deciding whether to trust it | [Why It Warns Instead Of Refusing](Why-It-Warns) and [What It Does Not Do](What-It-Does-Not-Do) |
 | Curious where the design comes from | [Design Principles](Design-Principles) — mapped to *AI Data Privacy and Protection* |
+| **Assessing it against OWASP / NIST / the EU AI Act** | **[Standards Mapping](Standards-Mapping)** — with the gaps |
+| Interested in where the field moved after 2024 | [The Missing Layer](The-Missing-Layer) — a measured gap analysis |
 | Wondering what is coming | [Roadmap](Roadmap) |
 | An engineer evaluating the design | [`DESIGN.md`](https://github.com/MarioLazo/aria-compliance/blob/main/DESIGN.md) in the repo |
 | Running it | [Getting Started](Getting-Started) |

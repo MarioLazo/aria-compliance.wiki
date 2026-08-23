@@ -101,13 +101,53 @@ one with the worst optics if someone else finds it first.
 
 ---
 
+### 5 · "Don't let a document attack me"
+
+**Today:** ingestion reads every `*.md` in a directory and indexes it with **no
+provenance check and no content inspection.** A document carrying instructions
+is indexed like any other, and the model reads it as context.
+
+**Why this outranks the query-box case:** a direct attacker has to be a user of
+your system. An indirect attacker only has to be **someone whose document you
+file** — a vendor questionnaire, a supplier invoice, a submitted policy.
+
+**Planned:** provenance recorded at ingest, externally-supplied documents held
+in a distinct trust tier, and content screening at ingest rather than only at
+query time.
+
+**Partial mitigation already present, worth noting:** an injection whose payload
+is a fabricated citation is caught by `CitationIntegrity`. That does not stop
+the injection — it catches one of its most useful outputs.
+
+*OWASP LLM04:2025 · [Standards Mapping](Standards-Mapping) · Not built*
+
+---
+
+### 6 · "Don't let one question cost me unbounded money"
+
+**Today:** retries are capped at 1 and tokens are logged per interaction. There
+is **no rate limit, no per-query cost ceiling, and no maximum input length.**
+
+*OWASP LLM10:2025 · Not built*
+
+---
+
+### 7 · "Only let me retrieve what I'm allowed to see"
+
+**Today:** one collection, no per-user filtering. Every question can reach every
+document. Correct for a single team; wrong the moment two share an instance.
+
+*OWASP LLM08:2025 · Not built — blocks multi-tenant use*
+
+---
+
 ## 🧹 Known maintenance
 
 Real findings, recorded rather than left to surprise someone:
 
 | Item | Detail |
 |---|---|
-| **Gemini SDK is deprecated** | `google-generativeai` has reached end of support — no further updates or fixes. Migration to `google-genai` is required maintenance, not an enhancement |
+| **Gemini SDK is deprecated** | `google-generativeai` has reached end of support — no further updates or fixes. Migration to `google-genai` is required maintenance, not an enhancement. **This is also an OWASP LLM03 supply-chain finding**: an unmaintained dependency on the critical path |
 | **Claude fallback key is invalid** | Verified 2026-08-23: the configured Anthropic key returns 401. Gemini is primary and a full four-mode run succeeded on it, but **the fallback path is untested in practice** — a Gemini outage would not degrade gracefully today |
 | **Pinned `pandas` is one major version behind** | The dashboard is now 3.x-compatible; the pin is not. Bumping is safe and overdue |
 
