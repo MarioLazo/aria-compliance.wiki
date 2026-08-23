@@ -23,39 +23,39 @@
 
   <!-- ── card 1 ── -->
   <g>
-    <path class="card" d="M50 140 L370 137 L372 330 L52 333 Z"/>
-    <path class="stroke-ink" d="M50 140 Q210 136 370 137 Q371 234 372 330 Q211 332 52 333 Q51 236 50 140"/>
+    <path class="card" d="M50 140 L346 137 L348 330 L52 333 Z"/>
+    <path class="stroke-ink" d="M50 140 Q198 136 346 137 Q347 234 348 330 Q199 332 52 333 Q51 236 50 140"/>
     <text class="ink" x="70" y="180" font-size="15">Access is reviewed quarterly</text>
     <text class="ink" x="70" y="204" font-size="15">by the control owner.</text>
     <text class="ink mono" x="70" y="248" font-size="13">[policy_access_control.md]</text>
-    <path class="stroke-pencil" d="M70 260 Q160 258 268 261"/>
+    <path class="stroke-pencil" d="M70 260 Q158 258 262 261"/>
     <text class="pencil" x="70" y="296" font-size="13">retrieved · cited · fluent</text>
   </g>
 
   <!-- ── card 2 ── -->
   <g>
-    <path class="card" d="M372 138 L692 141 L690 334 L370 331 Z"/>
-    <path class="stroke-ink" d="M372 138 Q532 141 692 141 Q691 238 690 334 Q530 333 370 331 Q371 234 372 138"/>
+    <path class="card" d="M372 138 L668 141 L666 334 L370 331 Z"/>
+    <path class="stroke-ink" d="M372 138 Q520 141 668 141 Q667 238 666 334 Q518 333 370 331 Q371 234 372 138"/>
     <text class="ink" x="392" y="180" font-size="15">Access is reviewed quarterly</text>
     <text class="ink" x="392" y="204" font-size="15">by the control owner.</text>
     <text class="ink mono" x="392" y="248" font-size="13">[policy_incident_response.md]</text>
-    <path class="stroke-pencil" d="M392 260 Q490 257 600 261"/>
+    <path class="stroke-pencil" d="M392 260 Q484 257 588 261"/>
     <text class="pencil" x="392" y="296" font-size="13">retrieved · cited · fluent</text>
   </g>
 
   <!-- ── card 3 ── -->
   <g>
-    <path class="card" d="M694 140 L1014 138 L1012 331 L692 333 Z"/>
-    <path class="stroke-ink" d="M694 140 Q854 137 1014 138 Q1013 235 1012 331 Q852 333 692 333 Q693 236 694 140"/>
+    <path class="card" d="M694 140 L990 138 L988 331 L692 333 Z"/>
+    <path class="stroke-ink" d="M694 140 Q842 137 990 138 Q989 235 988 331 Q840 333 692 333 Q693 236 694 140"/>
     <text class="ink" x="714" y="180" font-size="15">Access is reviewed quarterly</text>
     <text class="ink" x="714" y="204" font-size="15">by the control owner.</text>
     <text class="ink mono" x="714" y="248" font-size="13">[policy_access_review.md]</text>
-    <path class="stroke-pencil" d="M714 260 Q806 258 918 261"/>
+    <path class="stroke-pencil" d="M714 260 Q800 258 906 261"/>
     <text class="pencil" x="714" y="296" font-size="13">retrieved · cited · fluent</text>
   </g>
 
   <text class="pencil" x="52" y="372" font-size="14">— fold here —</text>
-  <path class="stroke-pencil" d="M150 366 Q520 363 1012 368" stroke-dasharray="7 8"/>
+  <path class="stroke-pencil" d="M150 366 Q520 363 990 368" stroke-dasharray="7 8"/>
 
   <!-- ── reveals ── -->
   <g>
@@ -75,7 +75,7 @@
   </g>
 
   <!-- ── the point, in red pen ── -->
-  <path class="stroke-red" d="M52 500 Q520 496 1012 502"/>
+  <path class="stroke-red" d="M52 500 Q520 496 990 502"/>
   <text class="red" x="52" y="534" font-size="19">You cannot tell them apart by reading them. Neither can your auditor.</text>
   <text class="ink" x="52" y="574" font-size="19">So something has to check — every answer, before anyone sees it.</text>
   <path class="stroke-red" d="M52 588 Q300 585 604 590"/>
