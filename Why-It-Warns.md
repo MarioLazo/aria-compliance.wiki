@@ -1,9 +1,15 @@
 # Why It Warns Instead Of Refusing
 
-The obvious design is: if verification fails, do not show the answer. ARIA does
-the opposite — it shows the answer with a prominent warning.
+## The obvious design is to block the answer. It is the wrong one.
 
-That choice comes from this project's own history, not from a preference.
+If a check says an answer is suspect, surely you withhold it? That is the
+instinct, it sounds like the responsible choice, and **it quietly hands a piece
+of software the authority to decide what you are allowed to see.**
+
+The question nobody asks first is: *what happens when the checker is the thing
+that is wrong?*
+
+We know the answer, because it happened here.
 
 ---
 

@@ -43,6 +43,8 @@ that mostly does not do it.
 | 50% | +0.471 | +0.000 |
 | 100% | **+1.000** | **+0.000** |
 
+![Detection rate rising to 100% as corruption rises, against a deliberately blind check flat at zero throughout](images/meta-eval.svg)
+
 Monotonic, identical across all six seeds. The blind control — a checker that
 never reads its sources — moves by **exactly zero**, which is what makes the
 rest of the column meaningful.

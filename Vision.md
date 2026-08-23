@@ -79,6 +79,8 @@ ARIA's current checks work because they ask questions with exact answers:
 *was this source retrieved?* *do these three numbers add up?* Those cannot be
 argued with.
 
+![A dividing line. On the left, questions with exact answers that software can settle. On the right, questions requiring professional judgement. ARIA operates entirely on the left](images/judgement-boundary.svg)
+
 **"Is this control satisfied?" has no exact answer.** It is a judgement, and
 judgement is precisely what deterministic checking cannot supply. The honest
 options are:

@@ -14,6 +14,28 @@ guarantee, because it converts an unknown risk into a false sense of safety.
 | **Checklist integrity** | All three required elements assessed; citations real; the summary count agrees with the rows | That `PRESENT` was the **correct call**. Only a human reading the file can judge whether the documentation is actually adequate |
 | **Deadline coverage** | Every overdue / at-risk item is **mentioned** in the briefing | That it is covered **well**. The match is a deliberately blunt keyword test — it catches total omission, not thin treatment |
 
+```mermaid
+flowchart TD
+  A["An answer<br/>reaches you"]
+  A --> C1["Is every named source<br/>one that was actually used?"]
+  A --> C2["Are all required elements<br/>addressed, and do the<br/>totals reconcile?"]
+  A --> C3["Is every overdue item<br/>mentioned somewhere?"]
+  A --> N1["Does the source actually<br/><b>support</b> the claim?"]
+  A --> N2["Is the documentation<br/><b>adequate</b>?"]
+  A --> N3["Is the coverage<br/><b>good</b>, not just present?"]
+
+  style C1 fill:#E8F3EC,stroke:#2E7D4F
+  style C2 fill:#E8F3EC,stroke:#2E7D4F
+  style C3 fill:#E8F3EC,stroke:#2E7D4F
+  style N1 fill:#EEEBE4,stroke:#8A8377,color:#5A554C
+  style N2 fill:#EEEBE4,stroke:#8A8377,color:#5A554C
+  style N3 fill:#EEEBE4,stroke:#8A8377,color:#5A554C
+```
+
+<sub>Green: checked automatically, every time. Grey: **not checked** — these
+need a professional, and saying otherwise would be the most damaging thing this
+project could do.</sub>
+
 **The first row is the one most often misread.** "Every citation is verified"
 means the source is real and was retrieved. It does not mean the source proves
 the sentence. That is a different question — *faithfulness* — and it is measured

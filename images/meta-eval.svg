@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 560" width="940" height="560" role="img"
+     aria-label="Detection rate against corruption rate. The real check rises from 0.118 at 10 percent corruption to 1.0 at 100 percent. A deliberately blind check stays flat at zero throughout.">
+  <defs><style>
+    .paper{fill:#F4EFE4}.card{fill:#FBF8F1}
+    .ink{fill:#23201B;font-family:Georgia,'Times New Roman',serif}
+    .mono{font-family:'SFMono-Regular',Consolas,monospace}
+    .pencil{fill:#8A8377;font-family:Georgia,serif;font-style:italic}
+    .red{fill:#C0392B;font-family:Georgia,serif;font-style:italic}
+    .green{fill:#2E7D4F;font-family:Georgia,serif}
+    .s-axis{stroke:#23201B;fill:none;stroke-width:1.8;stroke-linecap:round}
+    .s-grid{stroke:#DCD5C6;fill:none;stroke-width:1}
+    .s-real{stroke:#2E7D4F;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .s-blind{stroke:#C0392B;fill:none;stroke-width:3;stroke-linecap:round}
+    .s-red{stroke:#C0392B;fill:none;stroke-width:1.6}
+  </style></defs>
+
+  <rect class="paper" width="940" height="560"/>
+  <path class="s-grid" d="M14 15 Q470 11 926 16 Q929 288 925 545 Q470 549 15 544 Q11 288 14 15"/>
+
+  <text class="ink" x="48" y="58" font-size="26" font-weight="bold">Do the checks actually read the evidence?</text>
+  <text class="pencil" x="48" y="86" font-size="15">We broke the data on purpose and measured whether they noticed.</text>
+
+  <!-- grid -->
+  <path class="s-grid" d="M120 100 H840 M120 175 H840 M120 250 H840 M120 325 H840"/>
+  <path class="s-axis" d="M120 96 L120 400 L844 400"/>
+
+  <text class="ink mono" x="106" y="105" font-size="12" text-anchor="end">100%</text>
+  <text class="ink mono" x="106" y="255" font-size="12" text-anchor="end">50%</text>
+  <text class="ink mono" x="106" y="405" font-size="12" text-anchor="end">0%</text>
+  <text class="pencil" x="60" y="250" font-size="13" transform="rotate(-90 60 250)" text-anchor="middle">problems caught</text>
+
+  <g class="ink mono" font-size="12" text-anchor="middle">
+    <text x="192" y="422">10%</text><text x="264" y="422">20%</text><text x="336" y="422">30%</text>
+    <text x="480" y="422">50%</text><text x="696" y="422">80%</text><text x="840" y="422">100%</text>
+  </g>
+  <text class="pencil" x="480" y="448" font-size="13" text-anchor="middle">how much of the evidence we corrupted</text>
+
+  <!-- the real check -->
+  <path class="s-real" d="M192 365 L264 347 L336 312 L480 259 L696 153 L840 100"/>
+  <g fill="#2E7D4F">
+    <circle cx="192" cy="365" r="4"/><circle cx="264" cy="347" r="4"/><circle cx="336" cy="312" r="4"/>
+    <circle cx="480" cy="259" r="4"/><circle cx="696" cy="153" r="4"/><circle cx="840" cy="100" r="5.5"/>
+  </g>
+  <text class="green" x="614" y="130" font-size="15" font-weight="bold">ARIA's checks</text>
+  <text class="pencil" x="614" y="150" font-size="12">catch more as we break more</text>
+
+  <!-- the blind control -->
+  <path class="s-blind" d="M192 400 L840 400"/>
+  <g fill="#C0392B">
+    <circle cx="192" cy="400" r="4"/><circle cx="480" cy="400" r="4"/><circle cx="840" cy="400" r="4"/>
+  </g>
+  <text class="red" x="452" y="386" font-size="15" font-weight="bold">a deliberately blind check</text>
+  <text class="pencil" x="452" y="366" font-size="12">never reads the evidence — flat at zero, on every run</text>
+
+  <path class="s-red" d="M846 100 Q880 100 884 250 Q888 396 848 400"/>
+  <text class="red" x="892" y="246" font-size="13" transform="rotate(90 892 246)" text-anchor="middle">the gap is the proof</text>
+
+  <!-- the point -->
+  <path class="s-red" d="M48 482 Q470 478 892 484"/>
+  <text class="ink" x="48" y="514" font-size="17">The blind line is the important one. Without it, the green line is just a number.</text>
+  <text class="pencil" x="48" y="540" font-size="13">Anyone can claim their checks work. This is what it looks like to show it — and almost nobody in this field publishes it.</text>
+</svg>

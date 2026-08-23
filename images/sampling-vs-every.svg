@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 470" width="940" height="470" role="img"
+     aria-label="Two approaches. Checking a sample afterwards produces a report about last month. Checking every answer in the moment stops a bad answer reaching the person now.">
+  <defs><style>
+    .paper{fill:#F4EFE4}
+    .ink{fill:#23201B;font-family:Georgia,'Times New Roman',serif}
+    .pencil{fill:#8A8377;font-family:Georgia,serif;font-style:italic}
+    .red{fill:#C0392B;font-family:Georgia,serif;font-style:italic}
+    .s-grid{stroke:#DCD5C6;fill:none;stroke-width:1}
+    .s-ink{stroke:#23201B;fill:none;stroke-width:1.6;stroke-linecap:round}
+    .s-red{stroke:#C0392B;fill:none;stroke-width:2.2;stroke-linecap:round}
+    .s-green{stroke:#2E7D4F;fill:none;stroke-width:2.2;stroke-linecap:round}
+  </style></defs>
+
+  <rect class="paper" width="940" height="470"/>
+  <path class="s-grid" d="M14 15 Q470 11 926 16 Q929 240 925 455 Q470 459 15 454 Q11 240 14 15"/>
+
+  <text class="ink" x="48" y="56" font-size="26" font-weight="bold">Checked afterwards, or checked before you see it</text>
+
+  <!-- row 1 -->
+  <text class="ink" x="48" y="112" font-size="17" font-weight="bold">The usual way — sample a few, report later</text>
+  <path class="s-ink" d="M48 176 H860"/>
+  <g>
+    <g fill="#8A8377">
+      <circle cx="80" cy="176" r="6"/><circle cx="140" cy="176" r="6"/><circle cx="200" cy="176" r="6"/>
+      <circle cx="320" cy="176" r="6"/><circle cx="380" cy="176" r="6"/><circle cx="440" cy="176" r="6"/>
+      <circle cx="560" cy="176" r="6"/><circle cx="620" cy="176" r="6"/><circle cx="680" cy="176" r="6"/>
+    </g>
+    <circle cx="260" cy="176" r="9" fill="#C0392B"/>
+    <circle cx="500" cy="176" r="9" fill="#8A8377" stroke="#23201B" stroke-width="2"/>
+    <circle cx="740" cy="176" r="9" fill="#8A8377" stroke="#23201B" stroke-width="2"/>
+    <text class="pencil" x="248" y="206" font-size="12">bad answer,</text>
+    <text class="pencil" x="248" y="222" font-size="12">not sampled</text>
+    <text class="pencil" x="486" y="206" font-size="12">sampled</text>
+    <text class="pencil" x="726" y="206" font-size="12">sampled</text>
+  </g>
+  <path class="s-ink" d="M812 152 v48"/>
+  <text class="ink" x="822" y="172" font-size="14">a report</text>
+  <text class="pencil" x="822" y="190" font-size="12">next month</text>
+  <text class="red" x="48" y="252" font-size="15">Tells you how often you were misled. The person who was misled has already acted.</text>
+
+  <!-- row 2 -->
+  <text class="ink" x="48" y="312" font-size="17" font-weight="bold">ARIA — check every answer, in the moment</text>
+  <path class="s-ink" d="M48 372 H860"/>
+  <g>
+    <g fill="#2E7D4F">
+      <circle cx="80" cy="372" r="6"/><circle cx="140" cy="372" r="6"/><circle cx="200" cy="372" r="6"/>
+      <circle cx="320" cy="372" r="6"/><circle cx="380" cy="372" r="6"/><circle cx="440" cy="372" r="6"/>
+      <circle cx="500" cy="372" r="6"/><circle cx="560" cy="372" r="6"/><circle cx="620" cy="372" r="6"/>
+      <circle cx="680" cy="372" r="6"/><circle cx="740" cy="372" r="6"/><circle cx="800" cy="372" r="6"/>
+    </g>
+    <circle cx="260" cy="372" r="10" fill="#FDF3E7" stroke="#C87F0A" stroke-width="2.6"/>
+    <path class="s-red" d="M254 366 l12 12 M266 366 l-12 12"/>
+    <text class="pencil" x="222" y="402" font-size="12">same bad answer — caught,</text>
+    <text class="pencil" x="222" y="418" font-size="12">flagged to you, before you read it</text>
+  </g>
+  <text class="ink" x="48" y="444" font-size="15">Sampling audits the past. Checking in the moment changes what happens next.</text>
+</svg>
