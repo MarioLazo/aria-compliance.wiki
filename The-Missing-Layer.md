@@ -8,6 +8,13 @@ Every count below is a term-frequency measurement over the full manuscript
 (105,843 words), not an impression. Counts are whole-word matches; substring
 artefacts were removed.
 
+> **Whose reading this is.** I co-wrote the book. The **counts** are facts —
+> anyone with the manuscript can reproduce them. **What they mean is my own
+> interpretation**, not a joint position, and my co-author has not been
+> consulted on it. I read the gap as a dating finding rather than a quality
+> one, and as the strongest available argument for a second edition. Someone
+> else could read the same numbers differently.
+
 ---
 
 ## What the book is strong on
