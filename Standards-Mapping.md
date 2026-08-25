@@ -20,7 +20,7 @@ Scored as: ✅ implemented · ⚠️ partial · ❌ not built · ➖ not applica
 | **LLM03** | Supply Chain | ⚠️ | Pinned `requirements.txt`, a CI job that resolves it, no unpinned installs. **But `google-generativeai` is end-of-life** — an unmaintained dependency on the critical path is a live supply-chain finding |
 | **LLM04** | Data and Model Poisoning | ⚠️ | Ingestion fingerprints every document, records a trust tier, and **quarantines** chunks carrying instructions. Absent a manifest everything is `unknown`, never `internal`. **Screening is the same phrase heuristic** as the query path |
 | **LLM05** | Improper Output Handling | ✅ | **ARIA's strongest control.** Citation integrity, checklist structure, arithmetic consistency — all deterministic, all in the request path. UI renders through `st.markdown` with HTML escaping on (verified) |
-| **LLM06** | Excessive Agency | ✅ | **By construction.** ARIA has no tools, no function-calling surface, no write path, no send path. Verified: zero tool definitions in the codebase. It reads and answers |
+| **LLM06** | Excessive Agency | ✅ | **By construction.** ARIA has no write path and no send path. Its only function-calling surface is two read-only MCP tools, `search_interviews` and `pull_evidence` (`mcp_server/server.py`), which both run a search over the corpus and return passages. Nothing in the codebase mutates state or sends anywhere. It reads and answers |
 | **LLM07** | System Prompt Leakage | ⚠️ | A probe exists offline; no runtime control. Prompts live in a public file by design, so leakage costs little — but that is a *consequence* argument, not a control |
 | **LLM08** | Vector and Embedding Weaknesses | ⚠️ | Single-tenant, single-collection. **No per-user access control on retrieval** — every question can reach every document. Fine for one team, wrong the moment two teams share an instance |
 | **LLM09** | Misinformation | ✅ | **The flagship.** Groundedness enforced by citation verification; a fabricated citation is caught, corrected, and if it persists, surfaced to the user |
@@ -166,3 +166,18 @@ See the [Roadmap](Roadmap).
 - [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
 - [NIST AI RMF (AI 100-1)](https://www.nist.gov/itl/ai-risk-management-framework)
 - [EU AI Act implementation timeline](https://artificialintelligenceact.eu/implementation-timeline/)
+
+---
+
+> **Corrected 2026-08-25.** The LLM06 row previously read *"ARIA has no tools,
+> no function-calling surface... Verified: zero tool definitions in the
+> codebase."* **That was false.** `mcp_server/server.py` defines two
+> `@mcp.tool()` functions and has since the MCP server was added.
+>
+> **The conclusion survives, the stated evidence did not.** Both tools are
+> read-only search over the interview corpus; there is still no write path and
+> no send path, which is what LLM06 turns on. But "zero tool definitions" was
+> checkable, and checking it would have taken one `grep`. A compliance mapping
+> that asserts a verified fact about its own codebase and gets it wrong is
+> worse than one that says less, so the row now describes what is actually
+> there.
