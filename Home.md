@@ -41,6 +41,7 @@ a checker of ours that was itself wrong.
 | | |
 |---|---|
 | **Is it any good?** | [Status & Findings](Status) — including what it gets wrong |
+| **What did reviewers say?** | [Peer Review](Peer-Review) — four reviews, and the claim one of them corrected |
 | **Who is it for?** | [Who It Is For](Who-It-Is-For) |
 | **What does it do?** | [The Four Modes](The-Four-Modes) |
 | **What does it *not* do?** | [What It Does Not Do](What-It-Does-Not-Do) |

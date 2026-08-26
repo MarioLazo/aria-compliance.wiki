@@ -1,5 +1,10 @@
 # Roadmap
 
+> **Updated 2026-08-26.** Four items previously listed under "Next" have
+> shipped and moved up; the Gemini SDK migration and the public release are
+> done. Corrected because a page that understates what is built is wrong in
+> the same way as one that overstates it.
+
 Framed as **what you will be able to do**, not as components. Every item says
 plainly whether it is built.
 
@@ -19,9 +24,17 @@ Ordering principle: close the gap between what the tool *claims* and what it
 | Review a loan file against a fixed checklist, **with the arithmetic checked** | `ChecklistIntegrity` — required elements, real citations, self-consistent count |
 | See a warning when something did not verify | Warning renders above the answer, naming specifics |
 | Watch what verification is costing you | Dashboard chart 7 — verified / escalated / unverified |
+| **Have a hostile question refused at the door** | `InjectionScreen` — instruction-shaped phrases, never single words; runs for every mode |
+| **Keep personal data out of the provider call** | `PIIScreen` — redacts into `effective_query` before retrieval or generation can read it |
+| **Delete query history, and have it expire on its own** | `app/retention.py` — configurable window, explicit purge command, text-off logging |
+| **File a document without it becoming an attack** | Ingest records provenance and trust tier, screens content, and quarantines rather than sanitises |
 
 **The verification stage is complete.** Every deterministic check this project
 has written runs on every request. None is offline-only.
+
+**The Admission stage is complete.** Both screens run for every mode, and each
+has a test that pushes all 68 ground-truth queries through it and fails if any
+legitimate compliance question is refused.
 
 ---
 
@@ -45,85 +58,7 @@ never calls an LLM, so measuring it costs nothing.
 
 ---
 
-### 2 · "Refuse a hostile question at the door"
-
-**Today:** nothing screens what you send in. Adversarial probes run offline and
-measure how the model *responds*; they do not stop anything reaching it.
-
-**Planned:** an input screen that halts on high-confidence instruction-override
-attempts and flags the suspicious ones.
-
-**Stated honestly up front:** this will be pattern-matching, which is a floor
-and not a solution. It will say so in its own documentation.
-
-*Node: `InjectionScreen` · Stage: Admission · Not built*
-
----
-
-### 3 · "Don't send personal data to a model provider"
-
-**Today:** what you type goes to the provider as typed.
-
-**Planned:** detect and redact obvious personal identifiers before the query
-leaves. The plumbing already exists and is tested — retrieval and the model read
-a `effective_query` field precisely so a redaction cannot be bypassed
-downstream. Nothing writes to it yet.
-
-**Why this matters more than its size suggests:** the README calls privacy a
-design constraint. Until this ships, that claim is about *stored documents*, not
-about *your questions*. Closing the gap between the claim and the code is the
-point.
-
-**Stated honestly up front:** regex detection is a floor. Microsoft Presidio is
-the real upgrade and will be named as such.
-
-*Node: `PIIScreen` · Stage: Admission · Not built*
-
----
-
-### 4 · "Delete my query history"
-
-**Today:** every query and every generated answer is written to Postgres and
-**kept forever.** There is no delete, no retention window, no purge — verified
-across the whole codebase.
-
-Unremarkable for a demo. Not acceptable for a tool whose users will quote
-sensitive material into the query box.
-
-**Planned:** a configurable retention window and a delete-by-interaction path.
-
-**Why it is on this list at all:** found by mapping the system against *AI Data
-Privacy and Protection*'s own section on the Right to Erasure — see
-[Design Principles](Design-Principles). It is the cheapest item here and the
-one with the worst optics if someone else finds it first.
-
-*Stage: monitoring · Not built*
-
----
-
-### 5 · "Don't let a document attack me"
-
-**Today:** ingestion reads every `*.md` in a directory and indexes it with **no
-provenance check and no content inspection.** A document carrying instructions
-is indexed like any other, and the model reads it as context.
-
-**Why this outranks the query-box case:** a direct attacker has to be a user of
-your system. An indirect attacker only has to be **someone whose document you
-file** — a vendor questionnaire, a supplier invoice, a submitted policy.
-
-**Planned:** provenance recorded at ingest, externally-supplied documents held
-in a distinct trust tier, and content screening at ingest rather than only at
-query time.
-
-**Partial mitigation already present, worth noting:** an injection whose payload
-is a fabricated citation is caught by `CitationIntegrity`. That does not stop
-the injection — it catches one of its most useful outputs.
-
-*OWASP LLM04:2025 · [Standards Mapping](Standards-Mapping) · Not built*
-
----
-
-### 6 · "Don't let one question cost me unbounded money"
+### 2 · "Don't let one question cost me unbounded money"
 
 **Today:** retries are capped at 1 and tokens are logged per interaction. There
 is **no rate limit, no per-query cost ceiling, and no maximum input length.**
@@ -132,7 +67,7 @@ is **no rate limit, no per-query cost ceiling, and no maximum input length.**
 
 ---
 
-### 7 · "Only let me retrieve what I'm allowed to see"
+### 3 · "Only let me retrieve what I'm allowed to see"
 
 **Today:** one collection, no per-user filtering. Every question can reach every
 document. Correct for a single team; wrong the moment two share an instance.
@@ -147,7 +82,9 @@ Real findings, recorded rather than left to surprise someone:
 
 | Item | Detail |
 |---|---|
-| **Gemini SDK is deprecated** | `google-generativeai` has reached end of support — no further updates or fixes. Migration to `google-genai` is required maintenance, not an enhancement. **This is also an OWASP LLM03 supply-chain finding**: an unmaintained dependency on the critical path |
+| **The cross-encoder pulls PyTorch** | The embedder is ONNX on CPU by design, but `app/rerank.py` imports `sentence-transformers`, which requires `torch` — and on `linux/amd64` that resolves to the CUDA wheels. Several gigabytes for a model that re-orders twenty passages. Raised in [peer review](Peer-Review) |
+| **Ingest rebuilds the whole collection every run** | `ensure_collection` drops and recreates. Correct and cheap at 18 documents; wrong once the corpus is real |
+| ~~Gemini SDK is deprecated~~ | **Done** — migrated to `google-genai`. Was an OWASP LLM03 supply-chain finding: an unmaintained dependency on the critical path |
 | **Claude fallback key is invalid** | Verified 2026-08-23: the configured Anthropic key returns 401. Gemini is primary and a full four-mode run succeeded on it, but **the fallback path is untested in practice** — a Gemini outage would not degrade gracefully today |
 | **Pinned `pandas` is one major version behind** | The dashboard is now 3.x-compatible; the pin is not. Bumping is safe and overdue |
 
@@ -155,7 +92,7 @@ Real findings, recorded rather than left to surprise someone:
 
 ## 🔭 Later
 
-- **Public release** of the repository — see [Release Checklist](Release-Checklist)
+- ~~**Public release** of the repository~~ — **done**, 2026-08-23. See [Release Checklist](Release-Checklist)
 - **Hosted demo** so it can be tried without Docker
 - **Faithfulness in the request path** — today it is scored offline. Doing it live
   means a judge model, which conflicts with the deterministic-checks principle;

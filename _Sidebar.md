@@ -13,6 +13,7 @@
 
 **Where it stands**
 - [Status & Findings](Status)
+- [Peer Review](Peer-Review) 💬 **new**
 - [Roadmap](Roadmap)
 
 **Technical detail**

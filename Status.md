@@ -1,6 +1,6 @@
 # Status, findings, and gotchas
 
-> **Updated:** 2026-08-23. Written to be read by someone deciding whether to
+> **Updated:** 2026-08-26. Written to be read by someone deciding whether to
 > trust this system, not to make it look finished.
 
 ---
@@ -11,7 +11,7 @@
 |---|---|
 | **Stages** | All four exist — Admission · Retrieval · Inference · Assurance |
 | **Checks in the request path** | 3 assurance + 2 admission + ingest quarantine |
-| **Tests** | **232**, ~2s, no API key, no Qdrant, no Postgres |
+| **Tests** | **247**, ~2s, no API key, no Qdrant, no Postgres |
 | **CI** | Green on Python 3.11 and 3.13, plus a dependency-resolution job |
 | **Verified end to end** | All four modes against a live provider; Admission observed refusing a real hostile query |
 | **Meta-evaluation** | The checks are themselves checked — see below |
@@ -186,5 +186,12 @@ the entire suite runs with no key.
   NLI model rather than a judge, precisely because judges in this category are
   overwhelmingly unvalidated.
 
+- **The retrieval evaluation cannot separate its four methods.** All four score
+  1.000 on Hit@5 and the top two are 0.005 apart on MRR — less than one query's
+  worth of rank movement across 68 queries. The comparison harness works; on an
+  18-document corpus it has no resolution left to measure with. Found by peer
+  review, and the README claim it invalidated has been corrected — see
+  [Peer Review](Peer-Review) #1.
+
 Full triage in [Prototype Scope](Prototype-Scope); user-facing framing in the
-[Roadmap](Roadmap).
+[Roadmap](Roadmap); external findings and responses in [Peer Review](Peer-Review).
