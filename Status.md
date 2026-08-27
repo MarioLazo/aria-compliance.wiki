@@ -10,11 +10,11 @@
 | | |
 |---|---|
 | **Stages** | All four exist — Admission · Retrieval · Inference · Assurance |
-| **Checks in the request path** | 3 assurance + 2 admission + ingest quarantine |
-| **Tests** | **247**, ~2s, no API key, no Qdrant, no Postgres |
+| **Checks in the request path** | 3 assurance + 2 admission + ingest quarantine — all verifying *provenance* or *structure*, [none reading for meaning](Relational-Inversion) |
+| **Tests** | **321**, ~2s, no API key, no Qdrant, no Postgres |
 | **CI** | Green on Python 3.11 and 3.13, plus a dependency-resolution job |
 | **Verified end to end** | All four modes against a live provider; Admission observed refusing a real hostile query |
-| **Meta-evaluation** | The checks are themselves checked — see below |
+| **Meta-evaluation** | The checks are themselves checked — and [what they cannot see](Relational-Inversion) is measured too |
 
 ```
 Admission    PIIScreen · InjectionScreen                   ✅
@@ -59,6 +59,18 @@ Citation verification has a settled three-part taxonomy: **structural** (right
 shape), **resolvability** (names a source that was retrieved), and **semantic**
 (the source actually supports the claim). The first two are routinely done
 deterministically by vendors today. **ARIA does 1 and 2, not 3.**
+
+**What does skipping 3 actually cost?** Measured, rather than left as a caveat.
+Take a correct answer and reverse one relationship — `prior to` becomes `after`
+— leaving every value, entity and citation untouched. Structural and
+resolvability checks both pass, because nothing about the provenance changed.
+**Citation integrity passes 100% of them**, over 92 NIST controls, while
+catching 100% of a corruption it *was* built for in the same run.
+
+An LLM judge catches all 92, which locates the gap precisely: what is missing is
+a *kind* of check, not a stricter version of the ones that exist.
+
+→ **[Relational Inversion](Relational-Inversion)**
 
 What is actually different is **placement**: published approaches run these as
 offline eval sampled at production traffic. ARIA runs them in the request path

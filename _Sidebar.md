@@ -10,6 +10,7 @@
 - [The Four Modes](The-Four-Modes)
 - [Why It Warns](Why-It-Warns)
 - [What It Does Not Do](What-It-Does-Not-Do)
+- [Relational Inversion](Relational-Inversion) 🔴 **new**
 
 **Where it stands**
 - [Status & Findings](Status)
@@ -30,6 +31,7 @@
 - [LESSONS_LEARNED.md](https://github.com/MarioLazo/aria-compliance/blob/main/LESSONS_LEARNED.md)
 
 ---
-<sub>All demonstration data is
+<sub>Demonstration data is
 synthetic. Northfield Mutual
-does not exist.</sub>
+does not exist. The eval corpus
+also uses NIST SP 800-53.</sub>

@@ -10,7 +10,7 @@ guarantee, because it converts an unknown risk into a false sense of safety.
 
 | Check | Verifies | Does **not** verify |
 |---|---|---|
-| **Citation integrity** | Every cited filename was genuinely retrieved for this question | That the cited document *supports the claim*. An answer can cite a real, retrieved document for the wrong point |
+| **Citation integrity** | Every cited filename was genuinely retrieved for this question | That the cited document *supports the claim*. This is not a caveat, it is **measured**: reverse one relationship in a correct answer and this check passes 100% of the results — see [Relational Inversion](Relational-Inversion) |
 | **Checklist integrity** | All three required elements assessed; citations real; the summary count agrees with the rows | That `PRESENT` was the **correct call**. Only a human reading the file can judge whether the documentation is actually adequate |
 | **Deadline coverage** | Every overdue / at-risk item is **mentioned** in the briefing | That it is covered **well**. The match is a deliberately blunt keyword test — it catches total omission, not thin treatment |
 
@@ -41,22 +41,41 @@ means the source is real and was retrieved. It does not mean the source proves
 the sentence. That is a different question — *faithfulness* — and it is measured
 offline in the evaluation suite, not in the request path.
 
+**How much does that gap matter?** It is no longer a matter of opinion. Take a
+correct answer, reverse one relationship — `prior to` becomes `after` — and
+change nothing else. Every value still comes from the retrieved context, the
+citation still resolves, nothing is invented or negated. **The check passes
+every one of them**, measured over 92 controls. In regulatory prose the
+relationship *is* the requirement, so that is the difference between a control
+and a finding.
+
+→ **[Relational Inversion](Relational-Inversion)** has the experiment, the
+controls that make it readable, and the two limits on what it claims.
+
 ---
 
 ## Not built yet
 
 Stated as gaps rather than omitted:
 
-- **No input screening.** ARIA does not check your question for prompt-injection
-  attempts before it reaches the model. Adversarial probes are run offline
-  against the evaluation suite; they measure how the model responds, they do not
-  stop anything.
-- **No PII redaction.** Personal data you type into the query box goes to the
-  model provider as typed. Treat the query box the way you would treat any
-  external service.
+- **No check that reads for meaning.** Every check in the request path verifies
+  *provenance* or *structure* — that a citation resolves, that required elements
+  are present, that totals reconcile. None of them reads an answer against its
+  source and asks whether it says the same thing. This is the gap
+  [Relational Inversion](Relational-Inversion) measures, and it is the largest
+  one on this page.
 - **No grounding floor.** If retrieval finds nothing relevant, ARIA still asks
   the model, relying on an instruction to decline. That usually works. A
   deterministic floor would be stronger and is planned.
+
+> **Corrected 2026-08-27.** This section previously listed *"no input
+> screening"* and *"no PII redaction"* as gaps. Both have been in the request
+> path for some time — `PIIScreen` redacts identifiers and `InjectionScreen`
+> refuses override attempts, in
+> [`app/chain/admission.py`](https://github.com/MarioLazo/aria-compliance/blob/main/app/chain/admission.py).
+> A page whose entire purpose is not overclaiming had drifted into
+> *under*claiming, which is the same failure wearing a modest coat: either way
+> the page was not describing the system.
 
 See the [Roadmap](Roadmap).
 

@@ -97,11 +97,11 @@ published here too: see [The Missing Layer](The-Missing-Layer).
 | [Roadmap](Roadmap) · [Checklists](Release-Checklist) | Planned work and the release gate |
 | [`DESIGN.md`](https://github.com/MarioLazo/aria-compliance/blob/main/DESIGN.md) | The architecture, in the repository |
 
-**Current state:** all four stages built · 247 tests, no API key, ~2s · 12/12
+**Current state:** all four stages built · 321 tests, no API key, ~2s · 12/12
 mutations caught · CI green on Python 3.11 and 3.13.
 
 </details>
 
 ---
 
-<sub>All demonstration data is synthetic. Northfield Mutual does not exist.</sub>
+<sub>All demonstration data is synthetic — Northfield Mutual does not exist. The evaluation corpus also includes NIST SP 800-53 Rev 5, which is real and public domain.</sub>

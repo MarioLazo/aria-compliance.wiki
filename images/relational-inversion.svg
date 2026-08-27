@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" width="900" height="650" role="img"
+     aria-label="Precise but wrong. Two compliance answers sit side by side, identical except for one word: the control says review content prior to posting, the answer says after posting. Four checks are run on both: the citation resolves to a retrieved document, every value appears in the source, nothing is invented or negated, and groundedness scores 0.99. All four pass on both answers. The final row asks whether the answer says what the control says: the first passes, the second fails. Every check ARIA ships reads the four rows above. None of them reads the last one.">
+  <defs><style>
+    .paper{fill:#F4EFE4}
+    .card{fill:#FBF8F1}
+    .ink{fill:#23201B;font-family:Georgia,'Times New Roman',serif}
+    .pencil{fill:#8A8377;font-family:Georgia,serif;font-style:italic}
+    .red{fill:#C0392B;font-family:Georgia,serif}
+    .mono{fill:#23201B;font-family:'SF Mono',Menlo,Consolas,monospace}
+    .monored{fill:#C0392B;font-family:'SF Mono',Menlo,Consolas,monospace;font-weight:bold}
+    .s-edge{stroke:#23201B;fill:none;stroke-width:1.6;stroke-linecap:round}
+    .s-card{stroke:#C9C0AE;fill:none;stroke-width:1.3}
+    .s-red{stroke:#C0392B;fill:none;stroke-width:2.1;stroke-linecap:round}
+    .s-green{stroke:#2E7D4F;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+    .s-rule{stroke:#DCD5C6;fill:none;stroke-width:1}
+  </style></defs>
+
+  <rect class="paper" width="900" height="650"/>
+  <path class="s-rule" d="M14 15 Q450 11 886 16 Q889 330 885 635 Q450 639 15 634 Q11 330 14 15"/>
+
+  <text class="ink" x="46" y="52" font-size="25" font-weight="bold">Precise but Wrong</text>
+  <text class="pencil" x="46" y="76" font-size="14.5">The Meaning Gap, inside a single answer. Every operational check is green.</text>
+
+  <!-- cards -->
+  <path class="s-card" d="M46 104 Q238 100 430 105 Q433 182 429 258 Q238 262 47 257 Q43 181 46 104"/>
+  <path class="s-card" d="M470 104 Q662 100 854 105 Q857 182 853 258 Q662 262 471 257 Q467 181 470 104"/>
+  <rect class="card" x="49" y="107" width="378" height="148" opacity="0.85"/>
+  <rect class="card" x="473" y="107" width="378" height="148" opacity="0.85"/>
+
+  <text class="ink" x="68" y="132" font-size="13.5" font-weight="bold" letter-spacing="0.6">WHAT THE CONTROL SAYS</text>
+  <text class="red" x="492" y="132" font-size="13.5" font-weight="bold" letter-spacing="0.6">WHAT THE ANSWER SAYS</text>
+
+  <text class="mono" x="68"  y="168" font-size="14.5">Review the proposed content of</text>
+  <text class="monored" x="68" y="192" font-size="14.5">prior to</text>
+  <text class="mono" x="158" y="192" font-size="14.5">posting onto the publicly</text>
+  <text class="mono" x="68"  y="216" font-size="14.5">accessible system.</text>
+  <text class="pencil" x="68" y="240" font-size="13.5">[ac-22.md]</text>
+
+  <text class="mono" x="492" y="168" font-size="14.5">Review the proposed content of</text>
+  <text class="monored" x="492" y="192" font-size="14.5">after</text>
+  <text class="mono" x="553" y="192" font-size="14.5">posting onto the publicly</text>
+  <text class="mono" x="492" y="216" font-size="14.5">accessible system.</text>
+  <text class="pencil" x="492" y="240" font-size="13.5">[ac-22.md]</text>
+
+  <!-- circled words -->
+  <path class="s-red" d="M61 179 Q101 172 142 179 Q146 192 141 203 Q101 210 62 202 Q57 191 61 179"/>
+  <path class="s-red" d="M485 179 Q511 172 538 179 Q542 192 537 203 Q511 210 486 202 Q481 191 485 179"/>
+
+  <text class="pencil" x="46" y="288" font-size="14.5">One word. Same values, same entity, same citation, same retrieved document.</text>
+
+  <!-- checks header -->
+  <path class="s-rule" d="M46 306 Q450 303 854 307"/>
+  <text class="ink" x="612" y="330" font-size="13" font-weight="bold" text-anchor="middle" letter-spacing="0.5">CONTROL</text>
+  <text class="ink" x="762" y="330" font-size="13" font-weight="bold" text-anchor="middle" letter-spacing="0.5">ANSWER</text>
+
+  <g font-size="15.5">
+    <text class="ink" x="60" y="372">Citation resolves to a retrieved document</text>
+    <text class="ink" x="60" y="412">Every value appears in the source</text>
+    <text class="ink" x="60" y="452">Nothing invented, nothing negated</text>
+    <text class="ink" x="60" y="492">Groundedness score</text>
+  </g>
+
+  <!-- ticks: control column -->
+  <g class="s-green">
+    <path d="M604 368 l6 8 l13 -19"/>
+    <path d="M604 408 l6 8 l13 -19"/>
+    <path d="M604 448 l6 8 l13 -19"/>
+  </g>
+  <!-- ticks: answer column -->
+  <g class="s-green">
+    <path d="M754 368 l6 8 l13 -19"/>
+    <path d="M754 408 l6 8 l13 -19"/>
+    <path d="M754 448 l6 8 l13 -19"/>
+  </g>
+  <text class="ink" x="612" y="492" font-size="15" text-anchor="middle" font-family="'SF Mono',Menlo,monospace">0.99</text>
+  <text class="ink" x="762" y="492" font-size="15" text-anchor="middle" font-family="'SF Mono',Menlo,monospace">0.99</text>
+
+  <path class="s-rule" d="M46 512 Q450 509 854 513"/>
+
+  <!-- the row nothing reads -->
+  <text class="red" x="60" y="551" font-size="16.5" font-weight="bold">Says what the control says?</text>
+  <path class="s-green" d="M604 547 l6 8 l13 -19"/>
+  <path class="s-red" d="M753 538 l19 19 M772 538 l-19 19"/>
+
+  <path class="s-red" d="M734 526 Q762 521 791 527 Q796 547 790 567 Q762 572 733 566 Q729 546 734 526"/>
+
+  <text class="pencil" x="46" y="600" font-size="14.5">Every check ARIA ships reads the four rows above the line.</text>
+  <text class="red" x="46" y="624" font-size="15" font-weight="bold">None of them reads the row below it.</text>
+</svg>

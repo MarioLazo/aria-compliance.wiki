@@ -161,6 +161,14 @@ usefully — where it still fails against each of these.
 The book supplies the principle. ARIA is what happens when you apply it to
 model output and then measure honestly whether it held.
 
+**It did not hold everywhere, and that is reported rather than smoothed over.**
+The verification layer as built checks *provenance* and *structure*. It does not
+read an answer against its source for *meaning*, and the cost of that is
+measured rather than estimated: reverse one relationship in a correct answer and
+every check in the request path passes it, 92 times out of 92. See
+[Relational Inversion](Relational-Inversion). A missing layer that ships with an
+unmeasured gap is just a differently-shaped absence.
+
 ---
 
 ## Sources

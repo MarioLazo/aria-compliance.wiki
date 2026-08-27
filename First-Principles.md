@@ -101,7 +101,7 @@ number is unflattering. Those get published too.
 
 ## 6 · If the tests cost money, nobody runs them
 
-ARIA's full test suite — **232 tests** — runs in about two seconds with no AI
+ARIA's full test suite — **321 tests** — runs in about two seconds with no AI
 service, no database, and no cloud account.
 
 This is deliberate. AI providers meter usage, and one common free tier allows

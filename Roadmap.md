@@ -29,8 +29,15 @@ Ordering principle: close the gap between what the tool *claims* and what it
 | **Delete query history, and have it expire on its own** | `app/retention.py` — configurable window, explicit purge command, text-off logging |
 | **File a document without it becoming an attack** | Ingest records provenance and trust tier, screens content, and quarantines rather than sanitises |
 
-**The verification stage is complete.** Every deterministic check this project
-has written runs on every request. None is offline-only.
+**Every deterministic check this project has written runs on every request.**
+None is offline-only. That used to read "the verification stage is complete",
+and the claim was too strong.
+
+What the stage completes is **provenance and structure**. It does not read for
+**meaning**, and that is not a theoretical caveat: reverse one relationship in a
+correct answer and every check in the request path passes it, measured over 92
+controls. See [Relational Inversion](Relational-Inversion) — a check that reads
+an answer against its source is now the largest named gap.
 
 **The Admission stage is complete.** Both screens run for every mode, and each
 has a test that pushes all 68 ground-truth queries through it and fails if any

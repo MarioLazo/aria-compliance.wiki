@@ -130,6 +130,53 @@ jointly incoherent. Reconcile early; the cost only rises.
 
 ---
 
+## 7 · "Verified" answers a narrower question than it sounds like
+
+The lesson that cost the most to learn, because finding it meant building
+something whose purpose was to make our own checks fail.
+
+ARIA verifies that every citation names a document that was genuinely
+retrieved. That is a real check against a real failure — models do invent
+citations. **What it does not do is notice that the answer contradicts the
+document it correctly cites.**
+
+Take a correct answer and reverse one relationship. `prior to` becomes `after`.
+Change nothing else — same values, same entity, same citation, same retrieved
+document:
+
+> Review the proposed content of information **prior to** posting onto the
+> publicly accessible system.
+>
+> Review the proposed content of information **after** posting onto the
+> publicly accessible system.
+
+The check passes both. Over 92 controls it passed **every single one**, while
+catching 100% of a different corruption in the same run. And in regulatory
+prose that one word is not a phrasing choice — "review before posting" and
+"review after posting" are a control and a finding.
+
+**Why we went looking.** Not from an engineering intuition. An engineer asks
+*did the model make something up?* Someone who works with control language asks
+*does this answer match the clause, and can I defend that reading?* Control
+language is interpreted, not merely retrieved — a clause and its identifier are
+what an auditor argues over, and the relationship inside the clause is usually
+the part in dispute. Only the first question was being checked.
+
+**What changed:** the gap is now named as a gap in
+[What It Does Not Do](What-It-Does-Not-Do), in the
+[Roadmap](Roadmap), and in `DESIGN.md`, where "the assurance stage is complete"
+was corrected to say what the stage actually completes — provenance and
+structure, not meaning.
+
+**The transferable version:** *every check answers one question, and the name of
+the check is usually broader than the question.* Write down what each one does
+**not** verify, next to what it does — and if that column contains a guess
+rather than a number, the guess is probably generous. Ours was.
+
+→ [Relational Inversion](Relational-Inversion)
+
+---
+
 ## What we would tell someone starting this
 
 1. **Build the verification before the features.** It is far harder to retrofit
