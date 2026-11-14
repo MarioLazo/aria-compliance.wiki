@@ -35,3 +35,7 @@
 synthetic. Northfield Mutual
 does not exist. The eval corpus
 also uses NIST SP 800-53.</sub>
+
+**Maintenance**
+- [Status and navigation](Wiki-Status-and-Navigation)
+- [Metadata audit](Wiki-Metadata-Audit)
